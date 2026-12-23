@@ -1,0 +1,26 @@
+---
+import AiLab from '../core/_index'
+import { CAPABILITY_SLUGS, DEFAULT_CAPABILITY } from '../core/_catalog'
+import { photos } from '../samples'
+import '../styles/global.css'
+
+export function getStaticPaths() {
+  return CAPABILITY_SLUGS.map(capability => ({
+    params: { capability: capability === DEFAULT_CAPABILITY ? undefined : capability },
+    props: { capability },
+  }))
+}
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Browser AI Lab</title>
+  </head>
+  <body>
+    <AiLab client:only="react" capability={Astro.props.capability} photos={photos} />
+    <noscript>请启用 JavaScript。 Enable JavaScript to run Browser AI Lab.</noscript>
+  </body>
+</html>

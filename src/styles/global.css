@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fff;
+  --foreground: #202429;
+  --sidebar: #f5f6f8;
+  --muted: #edf0f4;
+  --muted-foreground: #5d6572;
+  --border: #dce0e6;
+  --primary: #235abe;
+  --primary-foreground: white;
+  --destructive: #bd303a;
+  --chart-2: #16947c;
+  --radius: .75rem;
+  --motion-ease: cubic-bezier(.2,.7,.2,1);
+  --motion-press: 120ms;
+}
+.dark {
+  color-scheme: dark;
+  --background: #181b20;
+  --foreground: #f2f5fa;
+  --sidebar: #111418;
+  --muted: #282e36;
+  --muted-foreground: #acb6c4;
+  --border: #39404b;
+  --primary: #96baff;
+  --primary-foreground: #101e36;
+  --destructive: #ff838c;
+}
+@theme inline {
+  --color-bg: var(--background);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: white;
+}
+:root, .dark {
+  --card: var(--background);
+  --secondary: var(--muted);
+}
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); }
+  button:enabled { cursor: pointer; }
+  .lab-drawer::backdrop { background: #0006; }
+}
