@@ -65,3 +65,18 @@ it('releases only the failed worker when a new model cannot allocate memory', as
   expect(small.worker.terminate).not.toHaveBeenCalled();
   await (await small.session).dispose();
 });
+
+it('terminates the targeted worker during a download, but never a ready session', async () => {
+  vi.stubGlobal('Worker', TestWorker);
+  const pending = new AbortController();
+  const ready = new AbortController();
+  const first = loadModel({ capability: 'text-generation', modelId: 'qwen3-0.6b', signal: ready.signal });
+  const second = loadModel({ capability: 'text-generation', modelId: 'qwen3-1.7b', signal: pending.signal });
+  workers[0]!.reply({ type: 'ready' });
+  ready.abort();
+  pending.abort();
+  await expect(second).rejects.toMatchObject({ name: 'AbortError' });
+  expect(workers[1]!.terminate).toHaveBeenCalledOnce();
+  expect(workers[0]!.terminate).not.toHaveBeenCalled();
+  await (await first).dispose();
+});

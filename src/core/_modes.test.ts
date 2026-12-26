@@ -21,11 +21,36 @@ describe('lab modes', () => {
   });
 
   it('offers only source sentences for the translation pipeline', () => {
-    const examples = examplesFor('text-generation', 'text', undefined, true);
+    const examples = examplesFor('text-generation', 'text', undefined, { id: 'nllb-600m', task: 'translation' });
     expect(examples.map(item => item.input.prompt)).toEqual([
       '明天上午九点在图书馆门口见。',
       '请问去火车站的公交车在哪里坐？',
     ]);
+  });
+
+  it('offers Chinese and English samples before choosing a model and for bilingual Kokoro', () => {
+    const all = examplesFor('tts', 'text');
+    expect(all).toHaveLength(6);
+    expect(examplesFor('tts', 'text', undefined, { id: 'kokoro-zh' })).toEqual(all);
+  });
+
+  it('offers English only for SpeechT5', () => {
+    const samples = examplesFor('tts', 'text', undefined, { id: 'speecht5' });
+    expect(samples.map(item => item.input.speechLanguage)).toEqual(['en', 'en', 'en']);
+  });
+
+  it('sets the language of each Supertonic sample and excludes Chinese', () => {
+    const samples = examplesFor('tts', 'text', undefined, { id: 'supertonic-3' });
+    const languages = samples.map(item => item.input.speechLanguage);
+    expect(new Set(languages)).toEqual(new Set(['de', 'en', 'es', 'fr', 'ja', 'ko']));
+  });
+
+  it('pairs local recordings with their spoken language and limits Moonshine to English', () => {
+    const all = examplesFor('asr', 'text');
+    expect(all.map(item => item.input.srcLang)).toEqual(['zh', 'en', 'zh', 'en']);
+    expect(new Set(all.map(item => item.input.audioUrl)).size).toBe(4);
+    const english = examplesFor('asr', 'text', undefined, { id: 'moonshine-tiny' });
+    expect(english).toEqual(all.filter(item => item.input.srcLang === 'en'));
   });
 
   it('only sends the pair selected by the user to CLIP', () => {

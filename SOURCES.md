@@ -4,13 +4,15 @@
 
 ## 源码
 
-独立版在 src/core 保留了原有 20 个实现文件与 10 个测试，调整了路径、宿主接口、模型加载和测试。对这些文件的署名、注释、URL 和导入检查未发现另附的第三方源码声明。模型 ID、API 调用及依赖包单独列示。交接快照没有逐行历史，无法由此证明所有实现的最早出处。
+独立版首次发布时在 src/core 保留了原有 20 个实现文件与 10 个测试，调整了路径、宿主接口、模型加载和测试。对这些文件的署名、注释、URL 和导入检查未发现另附的第三方源码声明。模型 ID、API 调用及依赖包单独列示。交接快照没有逐行历史，无法由此证明所有实现的最早出处。
 
 src/host、静态路由、主题、独立验证脚本与六张 WebP 为本次独立工程制作。public/samples 的马、狐獴、街景、两幅湖上日出和列车均由几何图形编程绘制，街景招牌用本机 Arial 栅格化，未分发字体。src/core/utils.ts 使用 clsx 和 tailwind-merge 组合类名，采用 [shadcn/ui 的 cn 惯用写法](https://ui.shadcn.com/docs/installation/manual)，一并保留其声明。
 
+后续版本加入了音频播放器、录音与分段转写、多语种合成示例及模型下载管理。语音识别预设来自 [Google FLEURS](https://huggingface.co/datasets/google/fleurs) 的普通话及英语开发集，按照 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。四段录音经响度调整并转换为 16 kHz 单声道 MP3，原始文件编号见 [署名清单](src/core/samples/credits.txt)。不含用户录音或会话数据。
+
 ### src/core/ui 逐项对照
 
-以下为可复核的对应版本。快照没有记录原安装命令或确切生成版本。九项适配均保留 **Copyright (c) 2023 shadcn** 和 [MIT 许可全文](public/notices/shadcn-MIT.txt)。两个上游版本的 LICENSE.md 对应同一 Git blob `fad4d887a681dd49233e5ed01ee2c7a1513089a0`。
+以下为可复核的对应版本。快照没有记录原安装命令或确切生成版本。各项适配均保留 **Copyright (c) 2023 shadcn** 和 [MIT 许可全文](public/notices/shadcn-MIT.txt)。两个上游版本的 LICENSE.md 对应同一 Git blob `fad4d887a681dd49233e5ed01ee2c7a1513089a0`。
 
 - [Radix 模板](https://github.com/shadcn-ui/ui/tree/b37b8de86abf8da35698ac8a0249118959330ed6/apps/v4/registry/bases/radix/ui) 对照官方生成注册表，表中链接为可变的 Nova 样式输出。部分样式也与 Vega 一致。
 - [经典 default 组件](https://github.com/shadcn-ui/ui/tree/87e099a3d7bbbf95d4c3b6de44c872ede9ff9520/apps/www/registry/default/ui) 对照固定提交的 TSX。
@@ -25,6 +27,7 @@ src/host、静态路由、主题、独立验证脚本与六张 WebP 为本次独
 | textarea.tsx | [Radix textarea](https://ui.shadcn.com/r/styles/radix-nova/textarea.json) | 适配 React 18 forwardRef 与本地样式 |
 | button.tsx | [default button](https://github.com/shadcn-ui/ui/blob/87e099a3d7bbbf95d4c3b6de44c872ede9ff9520/apps/www/registry/default/ui/button.tsx) | 替换 cn 路径 |
 | input.tsx | [default input](https://github.com/shadcn-ui/ui/blob/87e099a3d7bbbf95d4c3b6de44c872ede9ff9520/apps/www/registry/default/ui/input.tsx) | 改用 React.ComponentProps 和响应式字号 |
+| select.tsx | [default select](https://github.com/shadcn-ui/ui/blob/87e099a3d7bbbf95d4c3b6de44c872ede9ff9520/apps/www/registry/default/ui/select.tsx) | 沿用宿主此前安装的 Radix Select，替换 cn 导入路径 |
 | popover.tsx | [default popover](https://github.com/shadcn-ui/ui/blob/87e099a3d7bbbf95d4c3b6de44c872ede9ff9520/apps/www/registry/default/ui/popover.tsx) | 去掉客户端指令，替换 cn 路径 |
 | message-scroller.tsx | 独立版 React 18 重写 | 保留原调用接口，以 Context、ResizeObserver 和浏览器滚动 API 实现，未打包 @shadcn/react。使用上述 Button |
 
